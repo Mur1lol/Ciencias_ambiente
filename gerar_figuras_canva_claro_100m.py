@@ -270,19 +270,20 @@ def main():
     plt.close()
 
     # =========================================================================
-    # FIGURA 3 (SLIDE 3): LADO A LADO — SATÉLITE REAL vs. MAPA TÉRMICO ORBITAL
+    # FIGURA 3 (SLIDE 4): LADO A LADO — SATÉLITE REAL vs. MAPA TÉRMICO ORBITAL
     # =========================================================================
     fig, axes = plt.subplots(1, 2, figsize=(12.8, 6.3), facecolor=BG_SLIDE)
 
-    # Painel A: Satélite puro mostrando árvores x concreto
+    # Painel A: Satélite real apenas com médias por bairro (Nome do Bairro + Temperatura Média °C)
     axes[0].grid(False)
     draw_sat_and_bairros(axes[0], sat_alpha=1.0)
     for lbl, lx, ly, col_bg, col_fg in [
-        ("Bigorrilho\n(34,5 °C)", -49.2955, -25.4325, "#ecfdf5", "#065f46"),
-        ("Passeio Público\n(32,2 °C)", -49.2673, -25.4252, "#ecfdf5", "#065f46"),
-        ("Centro\n(46 ha críticos)", -49.2725, -25.4335, "#fef2f2", "#991b1b"),
-        ("Rebouças\n(20 ha críticos)", -49.2675, -25.4435, "#fef2f2", "#991b1b"),
-        ("Jardim Botânico /\nRodoferroviária (37,7 °C)", -49.2535, -25.4385, "#fffbeb", "#92400e"),
+        ("Bigorrilho\n(34,5 °C)", -49.2954, -25.4328, "#ecfdf5", "#065f46"),
+        ("Vista Alegre\n(35,1 °C)", -49.2898, -25.4112, "#ecfdf5", "#065f46"),
+        ("Centro Cívico\n(35,3 °C)", -49.2688, -25.4151, "#ecfdf5", "#065f46"),
+        ("Centro\n(36,7 °C)", -49.2715, -25.4323, "#fef2f2", "#991b1b"),
+        ("Rebouças\n(37,3 °C)", -49.2655, -25.4449, "#fef2f2", "#991b1b"),
+        ("Jardim Botânico\n(37,7 °C)", -49.2525, -25.4389, "#fef2f2", "#991b1b"),
     ]:
         axes[0].text(
             lx,
@@ -290,15 +291,15 @@ def main():
             lbl,
             ha="center",
             va="center",
-            fontsize=8.0,
+            fontsize=8.3,
             fontweight="bold",
             color=col_fg,
             zorder=8,
-            bbox=dict(boxstyle="round,pad=0.24", facecolor=col_bg, edgecolor=col_fg, lw=1.1, alpha=0.92),
+            bbox=dict(boxstyle="round,pad=0.26", facecolor=col_bg, edgecolor=col_fg, lw=1.15, alpha=0.93),
         )
     axes[0].set_title("A) Imagem de Satélite Real (Cobertura Urbana e Áreas Verdes)", fontsize=11.2, fontweight="bold", pad=9)
 
-    # Painel B: LST sobre satélite + 82 pontos críticos
+    # Painel B: LST limpa sobre satélite (sem quadrados de pontos críticos)
     axes[1].grid(False)
     draw_sat_and_bairros(axes[1], sat_alpha=0.92)
     im3 = axes[1].imshow(
@@ -312,19 +313,6 @@ def main():
         aspect=1.0 / math.cos(math.radians(cy_lat)),
         zorder=2,
     )
-    axes[1].scatter(crit_df["longitude"], crit_df["latitude"], facecolors="none", edgecolors="#111827", marker="s", s=26, linewidths=1.3, zorder=5)
-    axes[1].scatter(
-        crit_df["longitude"],
-        crit_df["latitude"],
-        facecolors="none",
-        edgecolors="#ffffff",
-        marker="s",
-        s=21,
-        linewidths=0.8,
-        zorder=6,
-        label="82 Pontos Críticos (LST ≥ 38,24 °C e NDVI < 0,20)",
-    )
-    axes[1].legend(loc="lower left", facecolor="#ffffff", edgecolor=TEXT_MAIN, framealpha=0.94, fontsize=8.3)
     axes[1].set_title("B) Temperatura Superficial (LST Landsat 8/9) sobre Satélite", fontsize=11.2, fontweight="bold", pad=9)
 
     cbar3 = fig.colorbar(im3, ax=axes.ravel().tolist(), fraction=0.024, pad=0.02)

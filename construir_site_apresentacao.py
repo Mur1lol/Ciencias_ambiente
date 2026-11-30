@@ -337,7 +337,7 @@ def main():
     .colorbar-wrap {{ display: flex; flex-direction: column; gap: 2px; width: 250px; }}
     .colorbar {{
       height: 8px; border-radius: 4px; border: 1px solid var(--border-light);
-      background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 20%, #1e293b 50%, #d97706 75%, #ef4444 100%);
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 24%, #fde047 48%, #f97316 72%, #dc2626 88%, #7f1d1d 100%);
     }}
     .colorbar-ticks {{ display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }}
     .colorbar-caption {{ font-size: 0.72rem; color: var(--text-muted); }}
@@ -445,8 +445,7 @@ def main():
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>Ilhas de Calor de Curitiba — Simulador de Arborização</span>
-        <span class="brand-tag">GEE · Landsat 8/9 (2025/12–2026/02) · Grade 100 m (2.870 ha)</span>
+        <span>Simulador de Arborização — Curitiba</span>
       </div>
       <div class="topbar-right">
         <button class="theme-btn" id="theme-toggle-btn" onclick="toggleSiteTheme()" title="Alternar entre Modo Escuro e Modo Claro">
@@ -464,7 +463,6 @@ def main():
             <button id="layer-temp" class="active" onclick="setMapLayer('temp')">Temperatura</button>
             <button id="layer-delta" onclick="setMapLayer('delta')">Variação ΔT</button>
             <button id="layer-ndvi" onclick="setMapLayer('ndvi')">Vegetação</button>
-            <button id="layer-prio" onclick="setMapLayer('prio')">Prioridade</button>
           </div>
 
           <div class="chk-group">
@@ -472,9 +470,9 @@ def main():
             <label><input type="checkbox" id="chk-iso" checked onchange="requestMapRender()" /> Isotermas</label>
             <label><input type="checkbox" id="chk-crit" checked onchange="rebuildCritBoxes()" /> Pontos críticos</label>
             <select class="base-select" id="sel-basemap" onchange="changeBasemap(this.value)">
-              <option value="dark_osm" selected>Mapa Escuro (OSM)</option>
-              <option value="std_osm">OpenStreetMap Ruas</option>
-              <option value="sat">Satélite HD</option>
+              <option value="dark_osm" selected>Mapa Escuro</option>
+              <option value="std_osm">Mapa Claro</option>
+              <option value="sat">Satélite</option>
             </select>
           </div>
         </div>
@@ -487,7 +485,7 @@ def main():
             <span class="split-tag" id="tag-atual">ATUAL</span>
             <span class="split-tag" id="tag-cenario">CENÁRIO</span>
           </div>
-          <div id="split-handle" title="Arraste para comparar Estado Atual (esquerda) e Cenário Simulado (direita)">↔</div>
+          <div id="split-handle" title="Arraste para comparar">↔</div>
           <div class="north-badge">N<br>▲</div>
 
           <div id="map-hover-card"></div>
@@ -495,45 +493,40 @@ def main():
 
         <div class="map-footer">
           <div class="scale-left">
-            <div class="colorbar-wrap">
+            <div class="colorbar-wrap" style="width: 280px;">
               <div class="colorbar" id="legend-bar"></div>
               <div class="colorbar-ticks" id="legend-ticks">
-                <span>32</span><span>34</span><span>36</span><span>38</span><span>40</span>
+                <span>32 °C</span><span>34 °C</span><span>36 °C</span><span>38 °C</span><span>40 °C</span>
               </div>
-            </div>
-            <div class="colorbar-caption" id="legend-caption">
-              LST de superfície (°C · ~10h15) · média 36,14 °C · quadrados = 82 críticos (≥ 38,24 °C e NDVI &lt; 0,20)
             </div>
           </div>
           <div class="data-credit">
-            USGS Landsat 8/9 via Google Earth Engine · © OpenStreetMap
+            Landsat 8/9 · Google Earth Engine · OpenStreetMap
           </div>
         </div>
       </div>
 
       <!-- PAINEL LATERAL EM BLOCOS SEPARADOS -->
       <aside class="sim-side">
-        <!-- BLOCO 1: CENÁRIOS PRÉ-DEFINIDOS -->
+        <!-- BLOCO 1: CENÁRIOS -->
         <div class="ctrl-card">
           <div class="ctrl-header">
-            <span>Cenários Pré-Definidos</span>
-            <button class="res-reset" onclick="fitCircleView()" title="Centralizar o círculo de 3 km na tela">Enquadrar 3 km</button>
+            <span>Cenários</span>
+            <button class="res-reset" onclick="fitCircleView()">Centralizar</button>
           </div>
 
           <div class="ctrl-group">
             <button id="btn-asis" class="asis-btn active" onclick="applyPresetScenario('asis')">
-              <span>Estado atual (As-Is)</span>
-              <span style="font-size:0.68rem; color:var(--text-muted); font-weight:400;">observado</span>
+              <span>Estado atual</span>
             </button>
           </div>
 
           <div class="ctrl-group">
             <div class="ctrl-label-row">
-              <span>Arborizar 82 pontos críticos</span>
-              <span class="ctrl-hint">To-Be</span>
+              <span>Plantar nos pontos críticos</span>
             </div>
             <div class="chip-row">
-              <button class="chip" id="chip-tb1" onclick="applyPresetScenario('tb1')">+0,05 NDVI</button>
+              <button class="chip" id="chip-tb1" onclick="applyPresetScenario('tb1')">+0,05</button>
               <button class="chip" id="chip-tb2" onclick="applyPresetScenario('tb2')">+0,10</button>
               <button class="chip" id="chip-tb3" onclick="applyPresetScenario('tb3')">+0,20</button>
             </div>
@@ -541,40 +534,38 @@ def main():
 
           <div class="ctrl-group">
             <div class="ctrl-label-row">
-              <span>Remover árvores das áreas verdes</span>
-              <span class="ctrl-hint">Hipótese A</span>
+              <span>Cortar nas áreas verdes</span>
             </div>
             <div class="chip-row">
               <button class="chip" id="chip-ha1" onclick="applyPresetScenario('ha1')">−0,05</button>
               <button class="chip" id="chip-ha2" onclick="applyPresetScenario('ha2')">−0,10</button>
               <button class="chip" id="chip-ha3" onclick="applyPresetScenario('ha3')">−0,20</button>
-              <button class="chip" id="chip-ha4" onclick="applyPresetScenario('ha4')">até 0,20</button>
+              <button class="chip" id="chip-ha4" onclick="applyPresetScenario('ha4')">Corte total</button>
             </div>
           </div>
         </div>
 
-        <!-- BLOCO 2: SIMULAÇÃO POR BAIRRO -->
+        <!-- BLOCO 2: POR BAIRRO -->
         <div class="ctrl-card">
           <div class="ctrl-header">
-            <span>Simulação por Bairro</span>
+            <span>Por Bairro</span>
+            <span class="bairro-meta" id="lbl-bairro-meta">-- °C</span>
           </div>
           <select class="ctrl-select" id="sel-sim-bairro" onchange="updateSelectedBairroMeta()"></select>
           <div class="ctrl-label-row">
-            <span style="font-size:0.71rem; color:var(--text-muted);">Variação de NDVI</span>
+            <span style="font-size:0.71rem; color:var(--text-muted);">Vegetação (NDVI)</span>
             <b style="font-size:0.74rem; color:var(--accent-mint);" id="lbl-bairro-delta">+0,10</b>
           </div>
           <input type="range" class="clean-slider" id="slider-bairro-delta" min="-0.25" max="0.30" step="0.01" value="0.10" oninput="updateBairroSliderLabel()" />
           <div class="apply-bairro-row">
-            <button class="btn-mint" id="btn-apply-bairro" onclick="applyBairroIntervention()">Aplicar ao bairro</button>
-            <span class="bairro-meta" id="lbl-bairro-meta">-- ha · NDVI -- · -- °C</span>
+            <button class="btn-mint" style="width:100%;" id="btn-apply-bairro" onclick="applyBairroIntervention()">Aplicar</button>
           </div>
         </div>
 
-        <!-- BLOCO 3: SIMULAÇÃO LIVRE (PINCEL) -->
+        <!-- BLOCO 3: PINCEL LIVRE -->
         <div class="ctrl-card">
           <div class="ctrl-header">
-            <span>Simulação Livre (Pincel)</span>
-            <span class="ctrl-hint" style="text-transform:none; font-weight:500;">clique e arraste</span>
+            <span>Pincel Livre</span>
           </div>
           <div class="chip-row">
             <button class="chip active" id="brush-off" onclick="setBrush('off')">Desligado</button>
@@ -582,7 +573,7 @@ def main():
             <button class="chip" id="brush-cut" onclick="setBrush('cut')">Cortar</button>
           </div>
           <div class="ctrl-label-row">
-            <span style="font-size:0.71rem; color:var(--text-muted);">Raio do pincel</span>
+            <span style="font-size:0.71rem; color:var(--text-muted);">Raio</span>
             <span style="font-size:0.72rem; color:var(--text-main);" id="lbl-brush-r">220 m</span>
           </div>
           <input type="range" class="clean-slider" id="slider-brush-r" min="100" max="600" step="20" value="220" oninput="updateBrushRadius()" />
@@ -592,43 +583,25 @@ def main():
         <div class="ctrl-card">
           <div class="ctrl-header">
             <span>Resultado</span>
-            <button class="res-reset" onclick="applyPresetScenario('asis')">Restaurar atual</button>
+            <button class="res-reset" onclick="applyPresetScenario('asis')">Resetar</button>
           </div>
 
-          <div class="res-scenario-name" id="res-title">Estado atual observado</div>
-
           <div class="res-hero-box">
-            <div class="res-hero-lbl" id="res-altered-lbl">Média na área alterada · 0 ha</div>
+            <div class="res-hero-lbl" id="res-altered-lbl">Área alterada · 0 ha</div>
             <div class="res-hero-val delta-zero" id="res-altered-val">0,00 °C</div>
-            <div class="res-hero-ci" id="res-altered-ci">IC 95% [0,00 ; 0,00] °C</div>
           </div>
 
           <div class="res-grid">
             <div class="res-cell">
-              <div class="res-cell-lbl">Média da região</div>
+              <div class="res-cell-lbl">Média geral</div>
               <div class="res-cell-val" id="res-reg-mean">36,14 °C</div>
               <div class="res-cell-delta delta-zero" id="res-reg-delta">0,00 °C</div>
             </div>
             <div class="res-cell">
-              <div class="res-cell-lbl">Quadras ≥ P90 (38,24 °C)</div>
+              <div class="res-cell-lbl">Quadras ≥ 38,2 °C</div>
               <div class="res-cell-val" id="res-p90-cnt">287</div>
-              <div class="res-cell-delta delta-zero" id="res-p90-delta">0 quadras</div>
+              <div class="res-cell-delta delta-zero" id="res-p90-delta">0</div>
             </div>
-            <div class="res-cell">
-              <div class="res-cell-lbl">Pontos críticos</div>
-              <div class="res-cell-val" id="res-crit-cnt">82</div>
-              <div class="res-cell-delta delta-zero" id="res-crit-delta">0 quadras</div>
-            </div>
-            <div class="res-cell">
-              <div class="res-cell-lbl">Refúgios ≤ P10</div>
-              <div class="res-cell-val" id="res-p10-cnt">287</div>
-              <div class="res-cell-delta delta-zero" id="res-p10-delta">0 quadras</div>
-            </div>
-          </div>
-
-          <div class="res-hero-box" style="padding:7px 10px; display:flex; justify-content:space-between; align-items:center;">
-            <span class="res-hero-lbl">Dossel equivalente ΔFv (Gao et al., 2020)</span>
-            <span style="font-size:0.98rem; font-weight:700;" class="delta-zero" id="res-canopy-ha">0,0 ha</span>
           </div>
         </div>
       </aside>
@@ -645,7 +618,6 @@ def main():
     const GRID_BOUNDS = {{ west: {lon_min}, east: {lon_max}, south: {lat_min}, north: {lat_max}, n: {N_GRID} }};
     const LST0_INT = {json.dumps(lst_int_flat)};
     const NDVI0_INT = {json.dumps(ndvi_int_flat)};
-    const NDBI0_INT = {json.dumps(ndbi_int_flat)};
     const VALID_MASK = {json.dumps(mask_int_flat)};
     const BAIRRO_IDX_GRID = {json.dumps(b_idx_flat)};
 
@@ -681,14 +653,12 @@ def main():
     const TOTAL_G = N * N;
     const lst0G = new Float32Array(TOTAL_G);
     const ndvi0G = new Float32Array(TOTAL_G);
-    const ndbi0G = new Float32Array(TOTAL_G);
     const lstCurG = new Float32Array(TOTAL_G);
     const ndviCurG = new Float32Array(TOTAL_G);
 
     for (let i = 0; i < TOTAL_G; i++) {{
       lst0G[i] = LST0_INT[i] / 100.0;
       ndvi0G[i] = NDVI0_INT[i] / 1000.0;
-      ndbi0G[i] = NDBI0_INT[i] / 1000.0;
       lstCurG[i] = lst0G[i];
       ndviCurG[i] = ndvi0G[i];
     }}
@@ -792,18 +762,6 @@ def main():
       }}).addTo(mapLabels);
     }});
 
-    [
-      [-25.4284, -49.2733, '• Praça Tiradentes'],
-      [-25.4252, -49.2673, '• Passeio Público'],
-      [-25.4328, -49.2602, '• Rodoferroviária'],
-      [-25.4358, -49.2670, '• Shopping Estação']
-    ].forEach(p => {{
-      L.marker([p[0], p[1]], {{
-        interactive: false,
-        icon: L.divIcon({{ className: 'poi-label', html: p[2], iconSize: [110, 14], iconAnchor: [5, 7] }})
-      }}).addTo(mapLabels);
-    }});
-
     const critBoxesGroup = L.layerGroup().addTo(map);
     const brushCircle = L.circle([-25.4284, -49.2733], {{
       radius: 220, color: '#5eead4', weight: 1.5, dashArray: '4,4', fillColor: '#5eead4', fillOpacity: 0.1, interactive: false, opacity: 0
@@ -814,7 +772,6 @@ def main():
       if (!document.getElementById('chk-crit').checked) return;
       const size = map.getSize();
       const splitPx = splitEnabled ? size.x * splitRatio : -1;
-      const isLightMap = (currentBasemap === 'std_osm');
 
       CELLS.forEach(c => {{
         const pt = map.latLngToContainerPoint([c.lat, c.lon]);
@@ -823,12 +780,9 @@ def main():
         if (!isCrit) return;
 
         const dLat = 0.00045, dLon = 0.00049;
-        L.rectangle([[c.lat - dLat, c.lon - dLon], [c.lat + dLat, c.lon + dLon]], {{
-          color: isLightMap ? 'rgba(127, 29, 29, 0.92)' : 'rgba(255, 243, 224, 0.85)',
-          weight: isLightMap ? 1.45 : 1.15,
-          fill: false,
-          interactive: false
-        }}).addTo(critBoxesGroup);
+        const bounds = [[c.lat - dLat, c.lon - dLon], [c.lat + dLat, c.lon + dLon]];
+        L.rectangle(bounds, {{ color: '#111827', weight: 2.5, fill: false, interactive: false }}).addTo(critBoxesGroup);
+        L.rectangle(bounds, {{ color: '#ffffff', weight: 1.15, fill: false, interactive: false }}).addTo(critBoxesGroup);
       }});
     }}
 
@@ -846,7 +800,7 @@ def main():
       const bs = BAIRRO_SUMMARY.find(b => b.idx === idx);
       if (bs) {{
         document.getElementById('lbl-bairro-meta').textContent =
-          `${{bs.ha}} ha · NDVI ${{bs.ndvi.toFixed(2).replace('.', ',')}} · ${{bs.lst.toFixed(1).replace('.', ',')}} °C`;
+          `${{bs.lst.toFixed(1).replace('.', ',')}} °C · NDVI ${{bs.ndvi.toFixed(2).replace('.', ',')}}`;
       }}
     }}
     function updateBairroSliderLabel() {{
@@ -870,40 +824,28 @@ def main():
       }}
     }}
 
+    const TEMP_STOPS = [
+      [0.00,   2, 132, 199],  // #0284c7 (32,0 °C)
+      [0.24,  56, 189, 248],  // #38bdf8
+      [0.48, 253, 224,  71],  // #fde047 (~36,1 °C)
+      [0.72, 249, 115,  22],  // #f97316
+      [0.88, 220,  38,  38],  // #dc2626
+      [1.00, 127,  29,  29]   // #7f1d1d (40,5 °C)
+    ];
+
     function colorForTemp(t) {{
-      const diff = t - 36.14;
-      if (currentBasemap === 'std_osm') {{
-        if (diff < 0) {{
-          const u = Math.min(1.0, Math.abs(diff) / 4.2);
-          const r = Math.round(180 - u * 166);
-          const g = Math.round(215 - u * 90);
-          const b = Math.round(245 - u * 35);
-          const a = Math.round(18 + Math.pow(u, 0.78) * 180);
-          return [r, g, b, a];
-        }} else {{
-          const u = Math.min(1.0, diff / 4.0);
-          const r = Math.round(250 - u * 30);
-          const g = Math.round(204 - Math.pow(u, 0.85) * 166);
-          const b = Math.round(90 - u * 58);
-          const a = Math.round(18 + Math.pow(u, 0.72) * 188);
-          return [r, g, b, a];
+      const u = Math.max(0.0, Math.min(1.0, (t - 32.0) / 8.5));
+      for (let i = 0; i < TEMP_STOPS.length - 1; i++) {{
+        const s0 = TEMP_STOPS[i], s1 = TEMP_STOPS[i + 1];
+        if (u <= s1[0] || i === TEMP_STOPS.length - 2) {{
+          const f = (u - s0[0]) / (s1[0] - s0[0]);
+          const r = Math.round(s0[1] + f * (s1[1] - s0[1]));
+          const g = Math.round(s0[2] + f * (s1[2] - s0[2]));
+          const b = Math.round(s0[3] + f * (s1[3] - s0[3]));
+          return [r, g, b, 158];
         }}
       }}
-      if (diff < 0) {{
-        const u = Math.min(1.0, Math.abs(diff) / 4.2);
-        const r = Math.round(30 + u * (110 - 30));
-        const g = Math.round(45 + u * (185 - 45));
-        const b = Math.round(70 + u * (255 - 70));
-        const a = Math.round(45 + Math.pow(u, 0.8) * 175);
-        return [r, g, b, a];
-      }} else {{
-        const u = Math.min(1.0, diff / 4.0);
-        const r = Math.round(45 + Math.pow(u, 0.7) * (248 - 45));
-        const g = Math.round(42 + Math.pow(u, 0.9) * (125 - 42));
-        const b = Math.round(38 + u * (52 - 38));
-        const a = Math.round(45 + Math.pow(u, 0.75) * 185);
-        return [r, g, b, a];
-      }}
+      return [127, 29, 29, 158];
     }}
 
     function colorForDelta(dt) {{
@@ -1005,12 +947,9 @@ def main():
           }} else if (mapLayerMode === 'delta') {{
             const t0 = sampleGridBilinear(lst0G, lon, lat);
             rgba = colorForDelta(isRightSide ? (t - t0) : 0.0);
-          }} else if (mapLayerMode === 'ndvi') {{
-            const nd = sampleGridBilinear(nArr, lon, lat);
-            rgba = colorForNDVI(nd);
           }} else {{
             const nd = sampleGridBilinear(nArr, lon, lat);
-            rgba = colorForPrio(t, nd);
+            rgba = colorForNDVI(nd);
           }}
 
           const p4 = (cy * bw + cx) * 4;
@@ -1062,28 +1001,20 @@ def main():
 
     function setMapLayer(mode) {{
       mapLayerMode = mode;
-      ['temp', 'delta', 'ndvi', 'prio'].forEach(m => {{
+      ['temp', 'delta', 'ndvi'].forEach(m => {{
         document.getElementById('layer-' + m).className = (m === mode) ? 'active' : '';
       }});
       const bar = document.getElementById('legend-bar');
       const ticks = document.getElementById('legend-ticks');
-      const cap = document.getElementById('legend-caption');
       if (mode === 'temp') {{
-        bar.style.background = 'linear-gradient(90deg, #60a5fa 0%, #3b82f6 20%, #1e293b 50%, #d97706 75%, #ef4444 100%)';
-        ticks.innerHTML = '<span>32</span><span>34</span><span>36</span><span>38</span><span>40</span>';
-        cap.textContent = 'LST de superfície (°C · ~10h15) · média 36,14 °C · quadrados = 82 críticos (≥ 38,24 °C e NDVI < 0,20)';
+        bar.style.background = 'linear-gradient(90deg, #0284c7 0%, #38bdf8 24%, #fde047 48%, #f97316 72%, #dc2626 88%, #7f1d1d 100%)';
+        ticks.innerHTML = '<span>32 °C</span><span>34 °C</span><span>36 °C</span><span>38 °C</span><span>40 °C</span>';
       }} else if (mode === 'delta') {{
         bar.style.background = 'linear-gradient(90deg, #38bdf8 0%, #1e293b 50%, #f87171 100%)';
-        ticks.innerHTML = '<span>−2,0 °C</span><span>−1,0 °C</span><span>0,0 °C</span><span>+1,0 °C</span><span>+2,0 °C</span>';
-        cap.textContent = 'Variação térmica simulada ΔLST (°C) em relação ao estado observado';
-      }} else if (mode === 'ndvi') {{
+        ticks.innerHTML = '<span>−2 °C</span><span>−1 °C</span><span>0 °C</span><span>+1 °C</span><span>+2 °C</span>';
+      }} else {{
         bar.style.background = 'linear-gradient(90deg, #784b37 0%, #4d7c0f 50%, #10b981 100%)';
         ticks.innerHTML = '<span>0,10</span><span>0,25</span><span>0,40</span><span>0,55</span><span>0,70+</span>';
-        cap.textContent = 'Índice de Vegetação por Diferença Normalizada (NDVI)';
-      }} else {{
-        bar.style.background = 'linear-gradient(90deg, #34d399 0%, #1e293b 35%, #f59e0b 70%, #ef4444 100%)';
-        ticks.innerHTML = '<span>Verde (≥0,35)</span><span>Interm.</span><span>Déficit P2</span><span>Crítico P1</span>';
-        cap.textContent = 'Classes de prioridade para arborização urbana e conservação';
       }}
       requestMapRender();
     }}
@@ -1248,51 +1179,28 @@ def main():
       recomputeTemperaturesFromNDVI();
     }}
 
-    function calcFractionalVegCover(ndviVal) {{
-      const u = Math.max(0.0, Math.min(1.0, (ndviVal - 0.06) / (0.85 - 0.06)));
-      return u * u;
-    }}
-
     function updateResultKPIs() {{
       let sumAll = 0, sumAll0 = 0;
-      let alteredCount = 0, sumDeltaAltered = 0, sumDeltaFvHa = 0;
-      let sumCiLow = 0, sumCiHigh = 0;
+      let alteredCount = 0, sumDeltaAltered = 0;
       let p90Cnt = 0, p90Cnt0 = 0;
-      let critCnt = 0, critCnt0 = 0;
-      let p10Cnt = 0, p10Cnt0 = 0;
 
       for (let i = 0; i < CELLS.length; i++) {{
         const c = CELLS[i];
         sumAll += c.lst;
         sumAll0 += c.lst0;
         const dNdvi = c.ndvi - c.ndvi0;
-        sumDeltaFvHa += (calcFractionalVegCover(c.ndvi) - calcFractionalVegCover(c.ndvi0));
 
         if (c.lst0 >= P90_LST) p90Cnt0++;
         if (c.lst >= P90_LST) p90Cnt++;
 
-        if (c.isCrit0) critCnt0++;
-        if (c.lst >= P90_LST && c.ndvi < 0.20) critCnt++;
-
-        if (c.lst0 <= P10_LST) p10Cnt0++;
-        if (c.lst <= P10_LST) p10Cnt++;
-
         if (Math.abs(dNdvi) > 0.002) {{
           alteredCount++;
           sumDeltaAltered += (c.lst - c.lst0);
-          const b1 = dNdvi * SLOPE_CI_LOW;
-          const b2 = dNdvi * SLOPE_CI_HIGH;
-          sumCiLow += Math.min(b1, b2);
-          sumCiHigh += Math.max(b1, b2);
         }}
       }}
 
-      document.getElementById('res-title').textContent = activeScenarioName;
-      document.getElementById('res-altered-lbl').textContent = `Média na área alterada · ${{alteredCount}} ha`;
-
+      document.getElementById('res-altered-lbl').textContent = `Área alterada · ${{alteredCount}} ha`;
       const meanDeltaAlt = alteredCount > 0 ? (sumDeltaAltered / alteredCount) : 0.0;
-      const ciL = alteredCount > 0 ? (sumCiLow / alteredCount) : 0.0;
-      const ciH = alteredCount > 0 ? (sumCiHigh / alteredCount) : 0.0;
 
       const fmtSigned = (v, dec=2) => (v > 0.004 ? '+' : '') + v.toFixed(dec).replace('.', ',');
       const clsForTemp = v => Math.abs(v) < 0.005 ? 'delta-zero' : (v < 0 ? 'delta-cool' : 'delta-hot');
@@ -1300,8 +1208,6 @@ def main():
       const elAltVal = document.getElementById('res-altered-val');
       elAltVal.textContent = fmtSigned(meanDeltaAlt) + ' °C';
       elAltVal.className = 'res-hero-val ' + clsForTemp(meanDeltaAlt);
-      document.getElementById('res-altered-ci').textContent =
-        `IC 95% [${{fmtSigned(ciL)}} ; ${{fmtSigned(ciH)}}] °C`;
 
       const regMean = sumAll / CELLS.length;
       const regDelta = (sumAll - sumAll0) / CELLS.length;
@@ -1313,25 +1219,8 @@ def main():
       const dP90 = p90Cnt - p90Cnt0;
       document.getElementById('res-p90-cnt').textContent = p90Cnt;
       const elP90D = document.getElementById('res-p90-delta');
-      elP90D.textContent = (dP90 > 0 ? '+' : '') + dP90 + ' quadras';
+      elP90D.textContent = (dP90 > 0 ? '+' : '') + dP90;
       elP90D.className = 'res-cell-delta ' + (dP90 === 0 ? 'delta-zero' : (dP90 < 0 ? 'delta-cool' : 'delta-hot'));
-
-      const dCrit = critCnt - critCnt0;
-      document.getElementById('res-crit-cnt').textContent = critCnt;
-      const elCritD = document.getElementById('res-crit-delta');
-      elCritD.textContent = (dCrit > 0 ? '+' : '') + dCrit + ' quadras';
-      elCritD.className = 'res-cell-delta ' + (dCrit === 0 ? 'delta-zero' : (dCrit < 0 ? 'delta-cool' : 'delta-hot'));
-
-      const dP10 = p10Cnt - p10Cnt0;
-      document.getElementById('res-p10-cnt').textContent = p10Cnt;
-      const elP10D = document.getElementById('res-p10-delta');
-      elP10D.textContent = (dP10 > 0 ? '+' : '') + dP10 + ' quadras';
-      elP10D.className = 'res-cell-delta ' + (dP10 === 0 ? 'delta-zero' : (dP10 > 0 ? 'delta-cool' : 'delta-hot'));
-
-      const canopyEqHa = sumDeltaFvHa;
-      const elCan = document.getElementById('res-canopy-ha');
-      elCan.textContent = fmtSigned(canopyEqHa, 1) + ' ha';
-      elCan.className = Math.abs(canopyEqHa) < 0.05 ? 'delta-zero' : (canopyEqHa > 0 ? 'delta-cool' : 'delta-hot');
     }}
 
     let paintingMap = false;
@@ -1354,7 +1243,6 @@ def main():
       const t1 = sampleGridBilinear(lstCurG, e.latlng.lng, e.latlng.lat);
       const nd0 = sampleGridBilinear(ndvi0G, e.latlng.lng, e.latlng.lat);
       const nd1 = sampleGridBilinear(ndviCurG, e.latlng.lng, e.latlng.lat);
-      const nb0 = sampleGridBilinear(ndbi0G, e.latlng.lng, e.latlng.lat);
       if (t0 === null) {{ hoverCard.style.display = 'none'; return; }}
 
       const gx = Math.round(((e.latlng.lng - GRID_BOUNDS.west) / (GRID_BOUNDS.east - GRID_BOUNDS.west)) * (N - 1));
@@ -1364,24 +1252,18 @@ def main():
 
       const dt = t1 - t0;
       const changed = Math.abs(dt) > 0.02;
-      let classe = 'Urbano intermediário';
-      if (t1 >= P90_LST && nd1 < 0.20) classe = 'Ponto crítico (P1)';
-      else if (nd1 < 0.20) classe = 'Déficit arbóreo (P2)';
-      else if (nd1 >= 0.35) classe = 'Área verde amortecedora';
 
       const pt = e.containerPoint;
       const size = map.getSize();
       hoverCard.style.display = 'block';
-      hoverCard.style.left = Math.min(size.x - 230, pt.x + 18) + 'px';
-      hoverCard.style.top = Math.min(size.y - 140, Math.max(10, pt.y + 12)) + 'px';
+      hoverCard.style.left = Math.min(size.x - 225, pt.x + 18) + 'px';
+      hoverCard.style.top = Math.min(size.y - 125, Math.max(10, pt.y + 12)) + 'px';
 
       hoverCard.innerHTML = `
         <div class="hc-title">${{bName}}</div>
         <div class="hc-row"><span class="hc-lbl">Temperatura</span><span class="hc-val">${{changed ? `${{t0.toFixed(1).replace('.', ',')}} → ${{t1.toFixed(1).replace('.', ',')}} °C` : `${{t0.toFixed(1).replace('.', ',')}} °C`}}</span></div>
         ${{changed ? `<div class="hc-row"><span class="hc-lbl">Variação</span><span class="hc-val" style="color:${{dt < 0 ? 'var(--accent-blue)' : 'var(--accent-red)'}}">${{dt > 0 ? '+' : ''}}${{dt.toFixed(2).replace('.', ',')}} °C</span></div>` : ''}}
-        <div class="hc-row"><span class="hc-lbl">NDVI</span><span class="hc-val">${{changed ? `${{nd0.toFixed(2).replace('.', ',')}} → ${{nd1.toFixed(2).replace('.', ',')}}` : nd0.toFixed(2).replace('.', ',')}}</span></div>
-        <div class="hc-row"><span class="hc-lbl">NDBI</span><span class="hc-val">${{(nb0 >= 0 ? '+' : '') + nb0.toFixed(2).replace('.', ',')}}</span></div>
-        <div class="hc-row"><span class="hc-lbl">Classe</span><span class="hc-val" style="color:var(--accent-mint);">${{classe}}</span></div>
+        <div class="hc-row"><span class="hc-lbl">Vegetação (NDVI)</span><span class="hc-val">${{changed ? `${{nd0.toFixed(2).replace('.', ',')}} → ${{nd1.toFixed(2).replace('.', ',')}}` : nd0.toFixed(2).replace('.', ',')}}</span></div>
       `;
     }});
 
@@ -1445,15 +1327,19 @@ def main():
 </html>
 """
 
+    out_index = BASE_DIR / "index.html"
     out_main = BASE_DIR / "Apresentacao_Ilhas_de_Calor_Curitiba.html"
     out_sim = BASE_DIR / "Simulador_Interativo_Arborizacao_Curitiba.html"
+    out_index.write_text(html, encoding="utf-8")
     out_main.write_text(html, encoding="utf-8")
     out_sim.write_text(html, encoding="utf-8")
     (MAPAS_DIR / "Simulador_Interativo_Arborizacao_Curitiba.html").write_text(html, encoding="utf-8")
+    (BASE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    bat = '@echo off\ncd /d "%~dp0"\nstart "" "http://localhost:8765/Simulador_Interativo_Arborizacao_Curitiba.html"\npython -m http.server 8765\n'
+    bat = '@echo off\ncd /d "%~dp0"\nstart "" "http://localhost:8765/"\npython -m http.server 8765\n'
     (BASE_DIR / "Abrir_Apresentacao_Interativa.bat").write_text(bat, encoding="utf-8")
-    print(f"Dashboard enxuto gerado com sucesso em: {out_sim}")
+    (BASE_DIR / "Abrir_Simulador_OpenStreetMap.bat").write_text(bat, encoding="utf-8")
+    print(f"Dashboard enxuto gerado com sucesso em: {out_index} e {out_sim}")
 
 
 if __name__ == "__main__":
