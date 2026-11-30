@@ -1,0 +1,25 @@
+Esquema_CV,Modelo,Variaveis,MAE_C,RMSE_C,R2
+KFold Aleatório (5-fold),Referência (Média),NDVI,1.313,1.6922,-0.0003
+KFold Aleatório (5-fold),OLS Simples (LST ~ NDVI),NDVI,1.198,1.542,0.1694
+KFold Aleatório (5-fold),OLS Simples (LST ~ NDBI),NDBI,1.1334,1.47,0.2451
+KFold Aleatório (5-fold),OLS Múltiplo (NDVI + NDBI),NDVI+NDBI,1.126,1.4611,0.2542
+KFold Aleatório (5-fold),Ridge α=10 (NDVI + NDBI),NDVI+NDBI,1.1262,1.4612,0.2541
+KFold Aleatório (5-fold),Ridge α=50 (NDVI + NDBI),NDVI+NDBI,1.1277,1.4625,0.2527
+GroupKFold README (~1 km graus),Referência (Média),NDVI,1.3459,1.7272,-0.1574
+GroupKFold README (~1 km graus),OLS Simples (LST ~ NDVI),NDVI,1.2443,1.5851,0.0193
+GroupKFold README (~1 km graus),OLS Simples (LST ~ NDBI),NDBI,1.1749,1.5025,0.1187
+GroupKFold README (~1 km graus),OLS Múltiplo (NDVI + NDBI),NDVI+NDBI,1.1654,1.4918,0.1326
+GroupKFold README (~1 km graus),Ridge α=10 (NDVI + NDBI),NDVI+NDBI,1.1657,1.4922,0.132
+GroupKFold README (~1 km graus),Ridge α=50 (NDVI + NDBI),NDVI+NDBI,1.168,1.4948,0.1286
+"GroupKFold UTM (1,0 × 1,0 km)",Referência (Média),NDVI,1.3281,1.7068,-0.0889
+"GroupKFold UTM (1,0 × 1,0 km)",OLS Simples (LST ~ NDVI),NDVI,1.2262,1.5673,0.0747
+"GroupKFold UTM (1,0 × 1,0 km)",OLS Simples (LST ~ NDBI),NDBI,1.158,1.4925,0.1561
+"GroupKFold UTM (1,0 × 1,0 km)",OLS Múltiplo (NDVI + NDBI),NDVI+NDBI,1.1534,1.4884,0.1608
+"GroupKFold UTM (1,0 × 1,0 km)",Ridge α=10 (NDVI + NDBI),NDVI+NDBI,1.1535,1.4883,0.1611
+"GroupKFold UTM (1,0 × 1,0 km)",Ridge α=50 (NDVI + NDBI),NDVI+NDBI,1.1547,1.4891,0.1606
+"GroupKFold UTM (1,5 × 1,5 km)",Referência (Média),NDVI,1.3359,1.7102,-0.1122
+"GroupKFold UTM (1,5 × 1,5 km)",OLS Simples (LST ~ NDVI),NDVI,1.2432,1.5874,0.0089
+"GroupKFold UTM (1,5 × 1,5 km)",OLS Simples (LST ~ NDBI),NDBI,1.1628,1.499,0.1163
+"GroupKFold UTM (1,5 × 1,5 km)",OLS Múltiplo (NDVI + NDBI),NDVI+NDBI,1.17,1.5079,0.1105
+"GroupKFold UTM (1,5 × 1,5 km)",Ridge α=10 (NDVI + NDBI),NDVI+NDBI,1.17,1.5076,0.1106
+"GroupKFold UTM (1,5 × 1,5 km)",Ridge α=50 (NDVI + NDBI),NDVI+NDBI,1.1705,1.5077,0.1097

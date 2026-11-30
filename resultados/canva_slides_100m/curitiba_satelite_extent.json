@@ -1,0 +1,12 @@
+{
+  "zoom": 15,
+  "extent_lon_lat": [
+    -49.317626953125,
+    -49.229736328125,
+    -25.463114529259425,
+    -25.39366052199802
+  ],
+  "width_px": 2048,
+  "height_px": 1792,
+  "attribution": "Esri, Maxar, Earthstar Geographics"
+}

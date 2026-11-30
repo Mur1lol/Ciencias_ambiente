@@ -1,0 +1,5 @@
+Cenario,Delta_NDVI_Alvo,Delta_NDBI_Acoplado,N_Celulas_Criticas_Alvo,LST_Media_Criticas_C,Variacao_Media_Criticas_OLS_C,Variacao_Media_Criticas_Ridge_C,IC95_Variacao_Criticas_Min_C,IC95_Variacao_Criticas_Max_C,LST_Media_Pond_Regiao_C,Variacao_Pond_Regiao_C,Celulas_Criticas_Restantes_Duplo,Celulas_Criticas_Acima_P90_LST,Celulas_Que_Deixam_Condicao_Critica,Celulas_Que_Caem_Abaixo_P90_LST
+As-Is,0.0,-0.0,82,39.246,0.0,0.0,0.0,0.0,36.1486,0.0,82,82,0,0
+"To-Be 1 (+0,05 NDVI)",0.05,-0.0321,82,38.978,-0.269,-0.269,-0.347,-0.183,36.1407,-0.0079,39,66,43,16
+"To-Be 2 (+0,10 NDVI)",0.1,-0.0641,82,38.709,-0.537,-0.538,-0.694,-0.367,36.1328,-0.0158,4,52,78,30
+"To-Be 3 (+0,20 NDVI)",0.2,-0.1283,82,38.172,-1.075,-1.077,-1.388,-0.733,36.117,-0.0316,0,29,82,53

@@ -1,0 +1,273 @@
+{
+  "resolucao_grade_m": 100,
+  "escala_reducao_m": 30,
+  "n_celulas": 2870,
+  "n_celulas_internas_completas": 2655,
+  "n_celulas_borda_recortadas": 215,
+  "area_total_estimada_km2": 27.9169,
+  "limiar_p90_lst_C": 38.2443,
+  "n_celulas_criticas": 82,
+  "area_criticas_km2": 0.82,
+  "pct_registros_criticos": 2.86,
+  "estatisticas": {
+    "LST": {
+      "count": 2870,
+      "mean": 36.13666349953464,
+      "std": 1.692775945899347,
+      "min": 29.36294107165012,
+      "q10": 34.02672242775998,
+      "q25": 35.07726288567427,
+      "median": 36.13648281615998,
+      "q75": 37.21829823690064,
+      "q90": 38.244328794740355,
+      "max": 45.168149685255926,
+      "iqr": 2.141035351226364,
+      "moran_I": 0.7316311281854829
+    },
+    "NDVI": {
+      "count": 2870,
+      "mean": 0.33110374212293125,
+      "std": 0.12985136228478772,
+      "min": 0.059297172045458243,
+      "q10": 0.17591878489854876,
+      "q25": 0.24364958425225533,
+      "median": 0.3154704223661898,
+      "q75": 0.4007413023973689,
+      "q90": 0.49279086060725646,
+      "max": 0.8722344663151961,
+      "iqr": 0.15709171814511355,
+      "moran_I": 0.5965188998540832
+    },
+    "NDBI": {
+      "count": 2870,
+      "mean": -0.02011056150878688,
+      "std": 0.09127631950469273,
+      "min": -0.5034649722269026,
+      "q10": -0.12425338752830892,
+      "q25": -0.060662622480011315,
+      "median": -0.010436838789505696,
+      "q75": 0.036510912974608144,
+      "q90": 0.07958020327933657,
+      "max": 0.21246780135108453,
+      "iqr": 0.09717353545461946,
+      "moran_I": 0.5534418215353113
+    }
+  },
+  "correlacoes": {
+    "LST_x_NDVI": {
+      "pearson_r": -0.41216139331233437,
+      "pearson_p": 4.051046718257325e-118,
+      "spearman_rho": -0.3347229370045709,
+      "spearman_p": 4.4031634827466466e-76
+    },
+    "LST_x_NDBI": {
+      "pearson_r": 0.49533852986705956,
+      "pearson_p": 1.433627734214834e-177,
+      "spearman_rho": 0.43778560847188797,
+      "spearman_p": 1.0568400972661733e-134
+    },
+    "NDVI_x_NDBI": {
+      "pearson_r": -0.9125660303169782,
+      "pearson_p": 0.0,
+      "spearman_rho": -0.8753065772786749,
+      "spearman_p": 0.0
+    }
+  },
+  "vif_ndvi_ndbi": 5.98,
+  "relacao_acoplada_ndbi_ndvi": {
+    "intercept": 0.1923,
+    "slope": -0.6415,
+    "r2": 0.8328
+  },
+  "ols_ndvi": {
+    "intercept": 37.9157,
+    "slope": -5.373,
+    "r2": 0.1699,
+    "ic95_low": -6.9421,
+    "ic95_high": -3.6667
+  },
+  "zonas_prioridade_arborizacao": {
+    "P1 - Emergência Térmica (LST ≥ P90 e NDVI < 0,20)": {
+      "n_celulas": 82,
+      "area_km2": 0.82,
+      "pct_area": 2.94,
+      "lst_media_C": 39.25,
+      "ndvi_medio": 0.143
+    },
+    "P2 - Déficit Arbóreo Severo (NDVI < 0,20 e LST < P90)": {
+      "n_celulas": 318,
+      "area_km2": 3.111,
+      "pct_area": 11.14,
+      "lst_media_C": 36.34,
+      "ndvi_medio": 0.157
+    },
+    "P3 - Ilha de Calor Moderada-Vegetada (LST ≥ P90 e NDVI ≥ 0,20)": {
+      "n_celulas": 205,
+      "area_km2": 1.96,
+      "pct_area": 7.02,
+      "lst_media_C": 39.03,
+      "ndvi_medio": 0.309
+    },
+    "Urbano Intermediário (0,20 ≤ NDVI < 0,35 e LST < P90)": {
+      "n_celulas": 1204,
+      "area_km2": 11.841,
+      "pct_area": 42.41,
+      "lst_media_C": 36.04,
+      "ndvi_medio": 0.28
+    },
+    "Área Verde Consolidada / Amortecedora (NDVI ≥ 0,35)": {
+      "n_celulas": 1061,
+      "area_km2": 10.185,
+      "pct_area": 36.48,
+      "lst_media_C": 35.38,
+      "ndvi_medio": 0.46
+    }
+  },
+  "simulacao_to_be": [
+    {
+      "Cenario": "As-Is",
+      "Delta_NDVI_Alvo": 0.0,
+      "Delta_NDBI_Acoplado": -0.0,
+      "N_Celulas_Criticas_Alvo": 82,
+      "LST_Media_Criticas_C": 39.246,
+      "Variacao_Media_Criticas_OLS_C": 0.0,
+      "Variacao_Media_Criticas_Ridge_C": 0.0,
+      "IC95_Variacao_Criticas_Min_C": 0.0,
+      "IC95_Variacao_Criticas_Max_C": 0.0,
+      "LST_Media_Pond_Regiao_C": 36.1486,
+      "Variacao_Pond_Regiao_C": 0.0,
+      "Celulas_Criticas_Restantes_Duplo": 82,
+      "Celulas_Criticas_Acima_P90_LST": 82,
+      "Celulas_Que_Deixam_Condicao_Critica": 0,
+      "Celulas_Que_Caem_Abaixo_P90_LST": 0
+    },
+    {
+      "Cenario": "To-Be 1 (+0,05 NDVI)",
+      "Delta_NDVI_Alvo": 0.05,
+      "Delta_NDBI_Acoplado": -0.0321,
+      "N_Celulas_Criticas_Alvo": 82,
+      "LST_Media_Criticas_C": 38.978,
+      "Variacao_Media_Criticas_OLS_C": -0.269,
+      "Variacao_Media_Criticas_Ridge_C": -0.269,
+      "IC95_Variacao_Criticas_Min_C": -0.347,
+      "IC95_Variacao_Criticas_Max_C": -0.183,
+      "LST_Media_Pond_Regiao_C": 36.1407,
+      "Variacao_Pond_Regiao_C": -0.0079,
+      "Celulas_Criticas_Restantes_Duplo": 39,
+      "Celulas_Criticas_Acima_P90_LST": 66,
+      "Celulas_Que_Deixam_Condicao_Critica": 43,
+      "Celulas_Que_Caem_Abaixo_P90_LST": 16
+    },
+    {
+      "Cenario": "To-Be 2 (+0,10 NDVI)",
+      "Delta_NDVI_Alvo": 0.1,
+      "Delta_NDBI_Acoplado": -0.0641,
+      "N_Celulas_Criticas_Alvo": 82,
+      "LST_Media_Criticas_C": 38.709,
+      "Variacao_Media_Criticas_OLS_C": -0.537,
+      "Variacao_Media_Criticas_Ridge_C": -0.538,
+      "IC95_Variacao_Criticas_Min_C": -0.694,
+      "IC95_Variacao_Criticas_Max_C": -0.367,
+      "LST_Media_Pond_Regiao_C": 36.1328,
+      "Variacao_Pond_Regiao_C": -0.0158,
+      "Celulas_Criticas_Restantes_Duplo": 4,
+      "Celulas_Criticas_Acima_P90_LST": 52,
+      "Celulas_Que_Deixam_Condicao_Critica": 78,
+      "Celulas_Que_Caem_Abaixo_P90_LST": 30
+    },
+    {
+      "Cenario": "To-Be 3 (+0,20 NDVI)",
+      "Delta_NDVI_Alvo": 0.2,
+      "Delta_NDBI_Acoplado": -0.1283,
+      "N_Celulas_Criticas_Alvo": 82,
+      "LST_Media_Criticas_C": 38.172,
+      "Variacao_Media_Criticas_OLS_C": -1.075,
+      "Variacao_Media_Criticas_Ridge_C": -1.077,
+      "IC95_Variacao_Criticas_Min_C": -1.388,
+      "IC95_Variacao_Criticas_Max_C": -0.733,
+      "LST_Media_Pond_Regiao_C": 36.117,
+      "Variacao_Pond_Regiao_C": -0.0316,
+      "Celulas_Criticas_Restantes_Duplo": 0,
+      "Celulas_Criticas_Acima_P90_LST": 29,
+      "Celulas_Que_Deixam_Condicao_Critica": 82,
+      "Celulas_Que_Caem_Abaixo_P90_LST": 53
+    }
+  ],
+  "hipotese_a_supressao": [
+    {
+      "Cenario": "As-Is (Atual)",
+      "Celulas_Afetadas": 0,
+      "Area_Afetada_km2": 0.0,
+      "LST_Media_Arborizadas_C": 35.557,
+      "Aumento_Medio_Arborizadas_OLS_C": 0.0,
+      "Aumento_Medio_Arborizadas_Ridge_C": 0.0,
+      "IC95_Aumento_Min_C": 0.0,
+      "IC95_Aumento_Max_C": 0.0,
+      "LST_Media_Pond_Regiao_Total_C": 36.149,
+      "Aumento_Pond_Regiao_Total_C": 0.0,
+      "Celulas_Acima_P90": 287,
+      "Refugios_Frescos_Abaixo_35C": 669,
+      "Celulas_Criticas_Duplas": 82
+    },
+    {
+      "Cenario": "Hipótese A1 (-0,05 NDVI nas áreas verdes)",
+      "Celulas_Afetadas": 1114,
+      "Area_Afetada_km2": 10.7,
+      "LST_Media_Arborizadas_C": 35.826,
+      "Aumento_Medio_Arborizadas_OLS_C": 0.269,
+      "Aumento_Medio_Arborizadas_Ridge_C": 0.269,
+      "IC95_Aumento_Min_C": 0.183,
+      "IC95_Aumento_Max_C": 0.347,
+      "LST_Media_Pond_Regiao_Total_C": 36.252,
+      "Aumento_Pond_Regiao_Total_C": 0.103,
+      "Celulas_Acima_P90": 303,
+      "Refugios_Frescos_Abaixo_35C": 597,
+      "Celulas_Criticas_Duplas": 82
+    },
+    {
+      "Cenario": "Hipótese A2 (-0,10 NDVI nas áreas verdes)",
+      "Celulas_Afetadas": 1114,
+      "Area_Afetada_km2": 10.7,
+      "LST_Media_Arborizadas_C": 36.094,
+      "Aumento_Medio_Arborizadas_OLS_C": 0.537,
+      "Aumento_Medio_Arborizadas_Ridge_C": 0.538,
+      "IC95_Aumento_Min_C": 0.367,
+      "IC95_Aumento_Max_C": 0.694,
+      "LST_Media_Pond_Regiao_Total_C": 36.354,
+      "Aumento_Pond_Regiao_Total_C": 0.206,
+      "Celulas_Acima_P90": 322,
+      "Refugios_Frescos_Abaixo_35C": 549,
+      "Celulas_Criticas_Duplas": 82
+    },
+    {
+      "Cenario": "Hipótese A3 (-0,20 NDVI nas áreas verdes)",
+      "Celulas_Afetadas": 1114,
+      "Area_Afetada_km2": 10.7,
+      "LST_Media_Arborizadas_C": 36.632,
+      "Aumento_Medio_Arborizadas_OLS_C": 1.075,
+      "Aumento_Medio_Arborizadas_Ridge_C": 1.077,
+      "IC95_Aumento_Min_C": 0.733,
+      "IC95_Aumento_Max_C": 1.388,
+      "LST_Media_Pond_Regiao_Total_C": 36.56,
+      "Aumento_Pond_Regiao_Total_C": 0.412,
+      "Celulas_Acima_P90": 392,
+      "Refugios_Frescos_Abaixo_35C": 458,
+      "Celulas_Criticas_Duplas": 162
+    },
+    {
+      "Cenario": "Hipótese A4 (Colapso para NDVI = 0,20)",
+      "Celulas_Afetadas": 1114,
+      "Area_Afetada_km2": 10.7,
+      "LST_Media_Arborizadas_C": 36.944,
+      "Aumento_Medio_Arborizadas_OLS_C": 1.387,
+      "Aumento_Medio_Arborizadas_Ridge_C": 1.389,
+      "IC95_Aumento_Min_C": 0.946,
+      "IC95_Aumento_Max_C": 1.792,
+      "LST_Media_Pond_Regiao_Total_C": 36.677,
+      "Aumento_Pond_Regiao_Total_C": 0.528,
+      "Celulas_Acima_P90": 415,
+      "Refugios_Frescos_Abaixo_35C": 382,
+      "Celulas_Criticas_Duplas": 82
+    }
+  ]
+}

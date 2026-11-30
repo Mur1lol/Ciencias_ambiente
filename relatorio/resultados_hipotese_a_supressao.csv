@@ -1,0 +1,6 @@
+Cenario,Celulas_Afetadas,Area_Afetada_km2,LST_Media_Arborizadas_C,Aumento_Medio_Arborizadas_OLS_C,Aumento_Medio_Arborizadas_Ridge_C,IC95_Aumento_Min_C,IC95_Aumento_Max_C,LST_Media_Pond_Regiao_Total_C,Aumento_Pond_Regiao_Total_C,Celulas_Acima_P90,Refugios_Frescos_Abaixo_35C,Celulas_Criticas_Duplas
+As-Is (Atual),0,0.0,35.557,0.0,0.0,0.0,0.0,36.149,0.0,287,669,82
+"Hipótese A1 (-0,05 NDVI nas áreas verdes)",1114,10.7,35.826,0.269,0.269,0.183,0.347,36.252,0.103,303,597,82
+"Hipótese A2 (-0,10 NDVI nas áreas verdes)",1114,10.7,36.094,0.537,0.538,0.367,0.694,36.354,0.206,322,549,82
+"Hipótese A3 (-0,20 NDVI nas áreas verdes)",1114,10.7,36.632,1.075,1.077,0.733,1.388,36.56,0.412,392,458,162
+"Hipótese A4 (Colapso para NDVI = 0,20)",1114,10.7,36.944,1.387,1.389,0.946,1.792,36.677,0.528,415,382,82
